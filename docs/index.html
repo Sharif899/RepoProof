@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<meta name="description" content="RepoProof scores agent traces, video annotation quality, patches and structured data with transparent local checks.">
+<title>RepoProof Console</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="assets/cover.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="hero">
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="./" aria-label="RepoProof home">
+      <span class="mark" aria-hidden="true">R</span>
+      <span>RepoProof</span>
+    </a>
+    <div class="navLinks">
+      <a href="#trace">Trace Score</a>
+      <a href="#video">Video QA</a>
+      <a href="#patch">Patch Stats</a>
+      <a href="#data">SQL and JSON</a>
+      <a href="#report">Report</a>
+    </div>
+  </nav>
+  <div class="heroGrid">
+    <section class="heroCopy">
+      <p class="eyebrow">Local proof for agent work</p>
+      <h1>Proof you can inspect. Scores you can explain.</h1>
+      <p class="lede">Paste a trace, annotation set, patch, SQL query or JSON payload. RepoProof runs transparent checks in your browser and builds a fingerprinted report. Nothing leaves this page.</p>
+      <div class="heroActions">
+        <button class="primary" id="loadAllSamples" type="button">Load sample cases</button>
+        <a class="secondary" href="#report">View report</a>
+      </div>
+      <ul class="trustList">
+        <li>Local only processing</li>
+        <li>Escaped rendering</li>
+        <li>No invented model answers</li>
+      </ul>
+    </section>
+    <figure class="coverCard">
+      <img src="assets/cover.svg" alt="RepoProof layered proof console artwork" width="960" height="640">
+      <figcaption>Every score shows its inputs, formula notes and findings.</figcaption>
+    </figure>
+  </div>
+  <section class="summaryBar" aria-label="Session summary">
+    <article><span>Checks run</span><strong id="summaryChecks">0</strong></article>
+    <article><span>Latest score</span><strong id="summaryScore">Not run</strong></article>
+    <article><span>Findings</span><strong id="summaryFindings">0</strong></article>
+    <article><span>Report state</span><strong id="summaryState">Waiting</strong></article>
+  </section>
+</header>
+
+<main>
+  <section class="panel" id="trace">
+    <div class="panelHead">
+      <div>
+        <p class="eyebrow">Agent trace JSON</p>
+        <h2>Trace scoring</h2>
+        <p>Accepts an object with a steps array or a bare steps array. Each step may carry type, tool, status, error, durationMs and tokens fields.</p>
+      </div>
+      <div class="scoreBadge"><span>Score</span><strong id="traceScore">Not run</strong></div>
+    </div>
+    <label for="traceInput">Trace JSON</label>
+    <textarea id="traceInput" rows="12" spellcheck="false" placeholder="Paste trace JSON here"></textarea>
+    <div class="actions">
+      <button class="primary" id="runTrace" type="button">Score trace</button>
+      <button id="sampleTrace" type="button">Load sample</button>
+      <button id="clearTrace" type="button">Clear</button>
+    </div>
+    <div class="metrics" id="traceMetrics" aria-live="polite"></div>
+    <ul class="findings" id="traceFindings"></ul>
+  </section>
+
+  <section class="panel" id="video">
+    <div class="panelHead">
+      <div>
+        <p class="eyebrow">Video annotation QA</p>
+        <h2>Overlap and kappa</h2>
+        <p>Paste two segment arrays. Segments use start, end and label fields in seconds. RepoProof matches the strongest overlap for each first set segment and computes label agreement plus Cohen kappa on matched pairs.</p>
+      </div>
+      <div class="scoreBadge"><span>Kappa</span><strong id="videoScore">Not run</strong></div>
+    </div>
+    <div class="twoCol">
+      <div>
+        <label for="videoAInput">Annotator one segments</label>
+        <textarea id="videoAInput" rows="10" spellcheck="false" placeholder="Paste first segment array"></textarea>
+      </div>
+      <div>
+        <label for="videoBInput">Annotator two segments</label>
+        <textarea id="videoBInput" rows="10" spellcheck="false" placeholder="Paste second segment array"></textarea>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="primary" id="runVideo" type="button">Check agreement</button>
+      <button id="sampleVideo" type="button">Load sample</button>
+      <button id="clearVideo" type="button">Clear</button>
+    </div>
+    <div class="metrics" id="videoMetrics" aria-live="polite"></div>
+    <ul class="findings" id="videoFindings"></ul>
+  </section>
+
+  <section class="panel" id="patch">
+    <div class="panelHead">
+      <div>
+        <p class="eyebrow">Unified diff</p>
+        <h2>Patch statistics</h2>
+        <p>Counts files, hunks, added lines and removed lines. Flags test coverage signals, large churn and risky text patterns without judging intent.</p>
+      </div>
+      <div class="scoreBadge"><span>Files</span><strong id="patchScore">Not run</strong></div>
+    </div>
+    <label for="patchInput">Patch text</label>
+    <textarea id="patchInput" rows="12" spellcheck="false" placeholder="Paste a unified diff here"></textarea>
+    <div class="actions">
+      <button class="primary" id="runPatch" type="button">Analyse patch</button>
+      <button id="samplePatch" type="button">Load sample</button>
+      <button id="clearPatch" type="button">Clear</button>
+    </div>
+    <div class="metrics" id="patchMetrics" aria-live="polite"></div>
+    <ul class="findings" id="patchFindings"></ul>
+  </section>
+
+  <section class="panel" id="data">
+    <div class="panelHead">
+      <div>
+        <p class="eyebrow">Structured data</p>
+        <h2>SQL and JSON check</h2>
+        <p>JSON is parsed and profiled. SQL is scanned for statement shape, missing filters on writes, comment markers and stacked statements. This is a static check, never execution.</p>
+      </div>
+      <div class="scoreBadge"><span>Verdict</span><strong id="dataScore">Not run</strong></div>
+    </div>
+    <label for="dataMode">Input type</label>
+    <select id="dataMode">
+      <option value="auto">Detect automatically</option>
+      <option value="json">JSON</option>
+      <option value="sql">SQL</option>
+    </select>
+    <label for="dataInput">SQL or JSON input</label>
+    <textarea id="dataInput" rows="12" spellcheck="false" placeholder="Paste SQL or JSON here"></textarea>
+    <div class="actions">
+      <button class="primary" id="runData" type="button">Run check</button>
+      <button id="sampleJson" type="button">JSON sample</button>
+      <button id="sampleSql" type="button">SQL sample</button>
+      <button id="clearData" type="button">Clear</button>
+    </div>
+    <div class="metrics" id="dataMetrics" aria-live="polite"></div>
+    <ul class="findings" id="dataFindings"></ul>
+  </section>
+
+  <section class="panel reportPanel" id="report">
+    <div class="panelHead">
+      <div>
+        <p class="eyebrow">Export</p>
+        <h2>Fingerprinted report</h2>
+        <p>The report contains check results and input fingerprints. Raw pasted content stays out unless a finding quotes a short label you supplied. The fingerprint is a SHA 256 digest of the canonical report body.</p>
+      </div>
+      <div class="scoreBadge"><span>State</span><strong id="reportState">Waiting</strong></div>
+    </div>
+    <label for="reportOutput">Report preview</label>
+    <textarea id="reportOutput" rows="14" readonly spellcheck="false" placeholder="Run a check, then build the report"></textarea>
+    <p class="fingerprintLabel">Fingerprint</p>
+    <output id="fingerprint" class="fingerprint">Not built yet</output>
+    <div class="actions">
+      <button class="primary" id="buildReport" type="button">Build report</button>
+      <button id="downloadReport" type="button">Download JSON</button>
+      <button id="copyFingerprint" type="button">Copy fingerprint</button>
+      <button id="resetAll" type="button">Reset session</button>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="method">
+    <p class="eyebrow">Method notes</p>
+    <h2>Transparent by design</h2>
+    <div class="methodGrid">
+      <article>
+        <h3>Trace score</h3>
+        <p>Starts at 100. Deductions cover failed steps, repeated identical actions, missing final output and empty traces. Tool success and latency are reported beside the score.</p>
+      </article>
+      <article>
+        <h3>Video agreement</h3>
+        <p>Temporal intersection over union measures boundary overlap. Kappa corrects label agreement for chance using matched segment labels.</p>
+      </article>
+      <article>
+        <h3>Safety posture</h3>
+        <p>User text is rendered with text nodes only. A strict content security policy blocks inline script, external connections and object embeds.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>RepoProof</strong>
+  <span>Local checks. Clear evidence. Portable report.</span>
+</footer>
+<script src="app.js" defer></script>
+</body>
+</html>
