@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "repoproof"
+version = "1.0.0"
+description = "Repository patch agent trace and video annotation evaluation with reproducible proof"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Sherif Olabode" }]
+dependencies = []
+
+[project.scripts]
+repoproof = "repoproof.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["repoproof*"]
