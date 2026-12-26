@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">RepoProof</title>
+  <desc id="desc">Layered three dimensional proof console with trace, video, patch and report panels.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eff6ff"/>
+      <stop offset=".48" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#ecfeff"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#60a5fa"/>
+      <stop offset=".55" stop-color="#2563eb"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a5f3fc"/>
+      <stop offset="1" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c4b5fd"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".96"/>
+      <stop offset="1" stop-color="#dbeafe" stop-opacity=".82"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fde68a"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="28" stdDeviation="24" flood-color="#1e3a8a" flood-opacity=".22"/>
+    </filter>
+    <filter id="small" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#1e3a8a" flood-opacity=".20"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <circle cx="1050" cy="90" r="230" fill="#bae6fd" opacity=".45"/>
+  <circle cx="90" cy="700" r="260" fill="#ddd6fe" opacity=".42"/>
+  <path d="M0 650 C250 560 380 710 650 620 C900 535 1010 640 1200 560 L1200 800 L0 800 Z" fill="#dbeafe" opacity=".55"/>
+
+  <g opacity=".55" stroke="#93c5fd" stroke-width="2">
+    <path d="M90 150 H1110M90 250 H1110M90 350 H1110M90 450 H1110"/>
+    <path d="M210 80 V720M390 80 V720M570 80 V720M750 80 V720M930 80 V720"/>
+  </g>
+
+  <g filter="url(#soft)">
+    <path d="M255 205 L820 125 L955 235 L390 325 Z" fill="url(#blue)"/>
+    <path d="M390 325 L955 235 L955 585 L390 680 Z" fill="url(#glass)"/>
+    <path d="M255 205 L390 325 L390 680 L255 555 Z" fill="#bfdbfe"/>
+    <path d="M390 325 L955 235 L955 270 L390 360 Z" fill="#ffffff" opacity=".55"/>
+  </g>
+
+  <g filter="url(#small)">
+    <rect x="455" y="382" width="390" height="58" rx="18" fill="#ffffff"/>
+    <rect x="482" y="402" width="190" height="17" rx="8.5" fill="#2563eb"/>
+    <rect x="482" y="426" width="275" height="10" rx="5" fill="#cbd5e1"/>
+    <circle cx="805" cy="411" r="19" fill="#059669"/>
+    <path d="M796 411 l7 7 l13 -15" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g filter="url(#small)">
+    <rect x="455" y="466" width="390" height="58" rx="18" fill="#ffffff"/>
+    <rect x="482" y="486" width="150" height="17" rx="8.5" fill="#7c3aed"/>
+    <rect x="482" y="510" width="310" height="10" rx="5" fill="#cbd5e1"/>
+    <rect x="782" y="484" width="42" height="24" rx="12" fill="url(#cyan)"/>
+  </g>
+  <g filter="url(#small)">
+    <rect x="455" y="550" width="390" height="58" rx="18" fill="#ffffff"/>
+    <rect x="482" y="570" width="220" height="17" rx="8.5" fill="#06b6d4"/>
+    <rect x="482" y="594" width="245" height="10" rx="5" fill="#cbd5e1"/>
+    <path d="M785 570 l16 18 l16 -18 l-8 28 h-16 Z" fill="url(#gold)"/>
+  </g>
+
+  <g filter="url(#small)">
+    <path d="M120 300 L300 245 L390 315 L210 375 Z" fill="url(#cyan)"/>
+    <path d="M210 375 L390 315 L390 470 L210 535 Z" fill="#ffffff"/>
+    <path d="M120 300 L210 375 L210 535 L120 455 Z" fill="#a5f3fc"/>
+    <circle cx="255" cy="405" r="34" fill="#eff6ff" stroke="#2563eb" stroke-width="8"/>
+    <path d="M240 405 l11 11 l22 -25" fill="none" stroke="#059669" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="238" y="462" width="105" height="13" rx="6.5" fill="#cbd5e1"/>
+    <rect x="238" y="486" width="76" height="13" rx="6.5" fill="#e2e8f0"/>
+  </g>
+
+  <g filter="url(#small)">
+    <path d="M820 470 L1010 420 L1085 490 L895 545 Z" fill="url(#violet)"/>
+    <path d="M895 545 L1085 490 L1085 625 L895 682 Z" fill="#ffffff"/>
+    <path d="M820 470 L895 545 L895 682 L820 600 Z" fill="#ddd6fe"/>
+    <rect x="930" y="548" width="112" height="14" rx="7" fill="#7c3aed"/>
+    <rect x="930" y="578" width="86" height="12" rx="6" fill="#cbd5e1"/>
+    <rect x="930" y="604" width="98" height="12" rx="6" fill="#e2e8f0"/>
+  </g>
+
+  <g filter="url(#small)">
+    <circle cx="930" cy="150" r="58" fill="url(#gold)"/>
+    <circle cx="930" cy="150" r="43" fill="#fffbeb"/>
+    <path d="M908 150 l16 16 l31 -35" fill="none" stroke="#059669" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <text x="92" y="118" font-family="Inter, Arial, sans-serif" font-size="84" font-weight="900" letter-spacing="-3" fill="#10233f">RepoProof</text>
+  <text x="96" y="160" font-family="Inter, Arial, sans-serif" font-size="29" font-weight="650" fill="#475569">Trace proof. Annotation QA. Patch evidence.</text>
+
+  <g font-family="Inter, Arial, sans-serif" font-size="21" font-weight="800">
+    <rect x="92" y="690" width="170" height="46" rx="23" fill="#ffffff" stroke="#dbe5f2"/>
+    <text x="124" y="720" fill="#2563eb">Local checks</text>
+    <rect x="280" y="690" width="205" height="46" rx="23" fill="#ffffff" stroke="#dbe5f2"/>
+    <text x="312" y="720" fill="#7c3aed">Clear evidence</text>
+    <rect x="503" y="690" width="205" height="46" rx="23" fill="#ffffff" stroke="#dbe5f2"/>
+    <text x="535" y="720" fill="#0891b2">Portable report</text>
+  </g>
+</svg>
